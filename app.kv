@@ -1,0 +1,96 @@
+# TODO: Create the Kivy layout for your BooksToRead app
+
+#:kivy 2.3.1
+
+BoxLayout:
+    orientation: "vertical"
+
+    # =========================
+    # TOP BAR
+    # =========================
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        padding: 10
+
+        Label:
+            text: "Sort by:"
+            size_hint_x: None
+            width: 100
+
+        Button:
+            text: "Title"
+            on_press: app.change_sort("title")
+
+        Button:
+            text: "Author"
+            on_press: app.change_sort("author")
+
+        Button:
+            text: "Pages"
+            on_press: app.change_sort("number_of_pages")
+
+        Label:
+            id: pages_label
+            text: "Pages to read: 0"
+            size_hint_x: None
+            width: 200
+
+    # =========================
+    # MAIN CONTENT
+    # =========================
+    BoxLayout:
+
+        # LEFT INPUT PANEL
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_x: None
+            width: 220
+            padding: 10
+            spacing: 10
+
+            Label:
+                text: "Add book..."
+
+            Label:
+                text: "Title:"
+            TextInput:
+                id: input_title
+                multiline: False
+
+            Label:
+                text: "Author:"
+            TextInput:
+                id: input_author
+                multiline: False
+
+            Label:
+                text: "Pages:"
+            TextInput:
+                id: input_pages
+                multiline: False
+
+            Button:
+                text: "Add Book"
+                on_press: app.add_book()
+
+            Button:
+                text: "Clear"
+                on_press: app.clear_inputs()
+
+        # SCROLL AREA
+        ScrollView:
+            GridLayout:
+                id: book_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 5
+
+    # =========================
+    # FOOTER
+    # =========================
+    Label:
+        size_hint_y: None
+        height: 40
+        text: "Welcome to Books To Read 2.0."
